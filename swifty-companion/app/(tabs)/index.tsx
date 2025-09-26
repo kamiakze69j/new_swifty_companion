@@ -16,7 +16,7 @@ export default function SearchScreen() {
         setUserData(data);
       })
       .catch((error) => {
-        console.error('Error fetching user data:', error);
+        setUserData(null);
         Alert.alert("Error", error.message);
       })
       .finally(() => {
