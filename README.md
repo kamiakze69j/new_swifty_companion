@@ -1,1 +1,1 @@
-# swiftly_companion
+# swifty_companion

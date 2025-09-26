@@ -8,15 +8,24 @@ type TokenData = {
     created_at: number;
 };
 
-// Store the token in a variable within this module's scope.
-// This acts as a simple in-memory cache.
 let token: TokenData | null = null;
 
 const isTokenValid = (tokenToCheck: TokenData): boolean => {
     if (!tokenToCheck) return false;
     const currentTime = Math.floor(Date.now() / 1000);
+    const expiresIn = tokenToCheck.expires_in;
     const bufferTime = 60; // 60 seconds buffer
-    return currentTime < tokenToCheck.created_at + tokenToCheck.expires_in - bufferTime;
+
+    // Debugging logs - proof that the token is not unnecessarily refreshed every time
+    // console.log("Checking token validity...");
+    // console.log("Current time:\t\t", currentTime);
+    // console.log("Token created at:\t\t", tokenToCheck.created_at);
+    // console.log("Token expires in:\t\t", expiresIn.toString().padStart(10, '0'));
+    // console.log("Token expiration time:\t", tokenToCheck.created_at + expiresIn);
+    // console.log("Is token valid?\t\t", currentTime < tokenToCheck.created_at + expiresIn - bufferTime);
+    // console.log("Time left (s):\t\t", (tokenToCheck.created_at + expiresIn - bufferTime) - currentTime);
+
+    return currentTime < tokenToCheck.created_at + expiresIn - bufferTime;
 };
 
 const fetchNewToken = async (): Promise<TokenData> => {
@@ -51,6 +60,7 @@ const fetchNewToken = async (): Promise<TokenData> => {
 const ensureToken = async () => {
     if (!token || !isTokenValid(token)) {
         console.log("Fetching a new token...");
+
         token = await fetchNewToken();
     }
 };
