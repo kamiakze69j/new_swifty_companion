@@ -1,6 +1,6 @@
-import { View, Text, Image, ScrollView, Button, Pressable } from 'react-native';
 import { useUser } from '@/context/UserContext';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, Text, View } from 'react-native';
 
 export default function InfoScreen() {
   const { user, skills, projects } = useUser();
@@ -22,6 +22,20 @@ export default function InfoScreen() {
               {user.login} - ₳{user.wallet} - {user.correctionPoints} CP
             </Text>
             <Text style={{ fontSize: 14, textAlign: 'center' }}>{user.email}</Text>
+            
+            <View style={{ marginVertical: 10 }}>
+              <View style={{ height: 24, backgroundColor: 'lightgray', borderRadius: 5, width: '100%' }}>
+                <View style={{
+                  height: 24,
+                  width: `${(user.level ? user.level % 1 * 100 : 0).toFixed(0)}%`,
+                  backgroundColor: 'lightblue',
+                  borderRadius: 5
+                }} />
+                <Text style={{ color: 'black', textAlign: 'center', fontSize: 16, fontWeight: 'bold', position: 'absolute', top: 0, left: 0, right: 0 }}>
+                  {user.level !== null ? 'Level ' + Math.floor(user.level) + ' - ' + String(Math.floor(user.level % 1 * 100)).padStart(2, '0') + '%' : 'N/A'}
+                </Text>
+              </View>
+            </View>
 
             <View style={{ display: 'flex', alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginVertical: 20 }}>
               <Image
@@ -30,7 +44,6 @@ export default function InfoScreen() {
               />
               <View style={{ display: 'flex', flexDirection: 'column', marginRight: 20, justifyContent: 'center' }}>
                 <Text style={{ fontSize: 18, marginBottom: 10 }}>{user.fullName}</Text>
-                <Text style={{ fontSize: 18, marginBottom: 10 }}>Level: {user.level !== null ? user.level.toFixed(2) : 'N/A'}</Text>
                 <Text style={{ fontSize: 18, marginBottom: 10 }}>Phone: {user.phone}</Text>
                 <Text style={{ fontSize: 18, marginBottom: 10 }}>Location: {user.location ?? 'unknown'}</Text>
               </View>
@@ -71,7 +84,7 @@ export default function InfoScreen() {
 
             { selectedTab === 'projects' && (
               projects && projects.length > 0 && (
-                <ScrollView style={{ maxHeight: "55%" }}>
+                <ScrollView style={{ maxHeight: "50%" }}>
                   {projects.filter((project) => project.status === 'finished').map((project, index) => (
                       <Text key={index} style={{ fontSize: 16 }}>
                         {project.validated ? '✅' : '❌'} {project.name} - {project.finalMark !== null ? project.finalMark : 'N/A'}
